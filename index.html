@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مدونة القطط - كل ما تحتاج معرفته عن عالم القطط">
+  <title>مدونة القطط 🐱</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <style>
+    /* ============================================
+       Base Styles (self-contained, no external files)
+       ============================================ */
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap');
+
+    :root {
+      --primary: #f97316;
+      --secondary: #ec4899;
+      --success: #10b981;
+      --dark: #1c1917;
+      --font-main: 'Cairo', sans-serif;
+      --font-body: 'Tajawal', sans-serif;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body.dark-mode {
+      --bg: #1c1917;
+      --bg-card: #292524;
+      --bg-alt: #292524;
+      --text: #fafaf9;
+      --border: #44403c;
+    }
+
+    body {
+      font-family: var(--font-body);
+      direction: rtl;
+      background: var(--bg, #fff7ed);
+      color: var(--text, #1e293b);
+      transition: var(--transition);
+    }
+
+    /* Navbar */
+    .main-navbar {
+      background: rgba(255,255,255,0.95) !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+      padding: 12px 0;
+      transition: var(--transition);
+    }
+
+    body.dark-mode .main-navbar { background: rgba(28,25,23,0.95) !important; }
+
+    .main-navbar .navbar-brand {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .theme-toggle {
+      background: transparent;
+      border: 2px solid var(--primary);
+      border-radius: 50px;
+      padding: 6px 16px;
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-weight: 700;
+      color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover { background: var(--primary); color: white; }
+    body.dark-mode .theme-toggle { color: #fdba74; border-color: #fdba74; }
+    body.dark-mode .theme-toggle:hover { background: #fdba74; color: #1c1917; }
+
+    /* Hero */
+    .page-hero {
+      background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+      color: white;
+      padding: 110px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      position: relative;
+    }
+
+    .page-hero p { font-size: 1.05rem; opacity: 0.92; position: relative; }
+
+    /* Filter bar */
+    .blog-filter-bar {
+      background: var(--bg-alt, white);
+      border-bottom: 1px solid #fed7aa;
+      padding: 20px 0;
+      position: sticky;
+      top: 72px;
+      z-index: 100;
+      transition: all 0.3s;
+    }
+
+    body.dark-mode .blog-filter-bar { border-bottom-color: #44403c; }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 2px solid #fed7aa;
+      background: transparent;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: var(--text, #1e293b);
+    }
+
+    body.dark-mode .filter-btn { border-color: #44403c; color: #e7e5e4; }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      border-color: transparent;
+      color: white;
+    }
+
+    /* Blog cards */
+    .blog-section { padding: 40px 0 80px; background: var(--bg, #fff7ed); }
+
+    .blog-card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: all 0.4s ease;
+      background: var(--bg-card, white);
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark-mode .blog-card {
+      background: #292524;
+      border: 1px solid #44403c;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+
+    .blog-thumb {
+      height: 170px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-thumb .overlay {
+      position: absolute; inset: 0; opacity: 0.1;
+      background: repeating-linear-gradient(-45deg, white, white 1px, transparent 1px, transparent 10px);
+    }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cat-breeds   { background: rgba(249,115,22,0.12); color: #ea580c; }
+    .cat-health   { background: rgba(16,185,129,0.12); color: #059669; }
+    .cat-behavior { background: rgba(236,72,153,0.12); color: #db2777; }
+    .cat-food     { background: rgba(245,158,11,0.12); color: #d97706; }
+    .cat-fun      { background: rgba(124,58,237,0.12); color: #7c3aed; }
+
+    .read-more-btn {
+      background: transparent;
+      border: 2px solid currentColor;
+      border-radius: 8px;
+      padding: 7px 18px;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #ea580c;
+    }
+
+    .read-more-btn:hover {
+      background: #ea580c;
+      color: white;
+      border-color: #ea580c;
+    }
+
+    .article-excerpt {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #78716c;
+    }
+
+    body.dark-mode .article-excerpt { color: #a8a29e; }
+
+    .article-full {
+      display: none;
+      margin-top: 12px;
+      padding: 16px;
+      background: rgba(249,115,22,0.05);
+      border-radius: 10px;
+      border-right: 3px solid #ea580c;
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: #57534e;
+    }
+
+    body.dark-mode .article-full {
+      background: rgba(249,115,22,0.08);
+      color: #d6d3d1;
+    }
+
+    .meta-info {
+      font-size: 0.8rem;
+      color: #a8a29e;
+      font-family: var(--font-main);
+    }
+
+    .meta-info i { margin-left: 4px; }
+
+    /* Section helpers */
+    .section-title {
+      font-family: var(--font-main);
+      font-weight: 900;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--text, #1c1917);
+    }
+
+    .section-divider {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, #f97316, #ec4899);
+      border-radius: 2px;
+      margin: 12px auto 20px;
+    }
+
+    /* Cat fact banner */
+    .fact-banner {
+      background: linear-gradient(135deg, #fff7ed, #fce7f3);
+      border: 2px dashed #fdba74;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin: 0 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    body.dark-mode .fact-banner {
+      background: linear-gradient(135deg, #292524, #3f2d2a);
+      border-color: #57534e;
+    }
+
+    .fact-banner .emoji { font-size: 2.2rem; flex-shrink: 0; }
+    .fact-banner p { margin: 0; font-size: 0.95rem; }
+    .fact-banner strong { color: #ea580c; font-family: var(--font-main); }
+
+    /* Footer */
+    .main-footer {
+      background: var(--dark);
+      color: #a8a29e;
+      padding: 30px 0;
+      font-family: var(--font-main);
+    }
+
+    .footer-logo {
+      font-weight: 900;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Toast */
+    .toast-custom {
+      position: fixed;
+      top: 80px; left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--dark);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-family: var(--font-main);
+      font-weight: 600;
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-right: 4px solid var(--success);
+      white-space: nowrap;
+    }
+
+    .toast-custom.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    body.dark-mode .section-title { color: #fafaf9; }
+    body.dark-mode h4 { color: #fafaf9; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar (self-contained — no links to other pages/projects) -->
+  <nav class="main-navbar navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#top"><i class="bi bi-emoji-smile-upside-down me-2"></i>مدونة القطط</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#top">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#articles">المقالات</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 داكن</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <header class="page-hero" id="top">
+    <div class="container text-center">
+      <h1><i class="bi bi-emoji-heart-eyes me-3"></i>مدونة القطط</h1>
+      <p>كل ما تحتاج معرفته عن سلالات القطط، صحتها، وسلوكها</p>
+    </div>
+  </header>
+
+  <!-- Filter Bar -->
+  <div class="blog-filter-bar">
+    <div class="container">
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <span style="font-family:var(--font-main);font-weight:700;font-size:0.9rem;color:#78716c;margin-left:8px;">
+          <i class="bi bi-funnel me-1"></i>تصفية:
+        </span>
+        <button class="filter-btn active" data-filter="all" onclick="filterPosts('all', this)">الكل</button>
+        <button class="filter-btn" data-filter="breeds" onclick="filterPosts('breeds', this)">السلالات</button>
+        <button class="filter-btn" data-filter="health" onclick="filterPosts('health', this)">الصحة</button>
+        <button class="filter-btn" data-filter="behavior" onclick="filterPosts('behavior', this)">السلوك</button>
+        <button class="filter-btn" data-filter="food" onclick="filterPosts('food', this)">التغذية</button>
+        <button class="filter-btn" data-filter="fun" onclick="filterPosts('fun', this)">معلومات طريفة</button>
+        <span id="countLabel" style="margin-right:auto;font-family:var(--font-main);font-size:0.85rem;color:#78716c;">
+          6 مقالات
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Posts -->
+  <main class="blog-section" id="articles">
+    <div class="container">
+
+      <!-- Fun fact banner -->
+      <div class="fact-banner">
+        <span class="emoji">🐾</span>
+        <p><strong>هل تعلم؟</strong> القطط تنام ما بين 12 إلى 16 ساعة يومياً، أي ما يقارب 70% من حياتها بالكامل!</p>
+      </div>
+
+      <div class="row g-4" id="blogGrid">
+
+        <!-- Post 1: Breeds -->
+        <div class="col-md-6 col-lg-4 blog-post-item" data-cat="breeds">
+          <article class="blog-card h-100">
+            <div class="blog-thumb" style="background:linear-gradient(135deg,#f97316,#fb923c);">
+              <div class="overlay"></div><span>🐱</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cat-badge cat-breeds">السلالات</span>
+                <span class="meta-info"><i class="bi bi-calendar3"></i>12 يناير 2025</span>
+              </div>
+              <h4 style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;">
+                أشهر 5 سلالات قطط منزلية وصفاتها
+              </h4>
+              <p class="article-excerpt">
+                من الشيرازي الهادئ إلى السيامي النشيط — تعرّف على أشهر السلالات
+                وأيها يناسب نمط حياتك.
+              </p>
+              <div class="article-full" id="full-1">
+                <strong>أشهر السلالات</strong><br>
+                الشيرازي يتميز بفرو كثيف وطبيعة هادئة، السيامي اجتماعي وصوته عالٍ،
+                المابن كون قطة كبيرة وودودة، البريتيش شورت هير هادئ ومستقل،
+                والقط المصري المو نشيط جداً ويحب اللعب الجماعي.
+              </div>
+              <div class="mt-auto pt-3 d-flex align-items-center justify-content-between">
+                <div class="meta-info"><i class="bi bi-clock"></i> 5 دقائق قراءة</div>
+                <button class="read-more-btn" onclick="toggleRead('full-1', this)">
+                  قراءة المزيد <i class="bi bi-chevron-down ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Post 2: Health -->
+        <div class="col-md-6 col-lg-4 blog-post-item" data-cat="health">
+          <article class="blog-card h-100">
+            <div class="blog-thumb" style="background:linear-gradient(135deg,#059669,#10b981);">
+              <div class="overlay"></div><span>💉</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cat-badge cat-health">الصحة</span>
+                <span class="meta-info"><i class="bi bi-calendar3"></i>18 يناير 2025</span>
+              </div>
+              <h4 style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;">
+                جدول التطعيمات الأساسي لقطتك
+              </h4>
+              <p class="article-excerpt">
+                التطعيمات الضرورية في الشهور الأولى، ولماذا الفحص الدوري عند
+                الطبيب البيطري أمر لا يجب تجاهله.
+              </p>
+              <div class="article-full" id="full-2">
+                <strong>التطعيمات الأساسية</strong><br>
+                تبدأ التطعيمات عادة في الأسبوع 8-9 من عمر القطة، وتشمل تطعيم
+                السعار وثلاثي القطط. يُفضّل زيارة الطبيب البيطري كل سنة للفحص
+                الدوري حتى مع غياب أعراض ظاهرة.
+              </div>
+              <div class="mt-auto pt-3 d-flex align-items-center justify-content-between">
+                <div class="meta-info"><i class="bi bi-clock"></i> 6 دقائق قراءة</div>
+                <button class="read-more-btn" onclick="toggleRead('full-2', this)">
+                  قراءة المزيد <i class="bi bi-chevron-down ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Post 3: Behavior -->
+        <div class="col-md-6 col-lg-4 blog-post-item" data-cat="behavior">
+          <article class="blog-card h-100">
+            <div class="blog-thumb" style="background:linear-gradient(135deg,#db2777,#ec4899);">
+              <div class="overlay"></div><span>😼</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cat-badge cat-behavior">السلوك</span>
+                <span class="meta-info"><i class="bi bi-calendar3"></i>25 يناير 2025</span>
+              </div>
+              <h4 style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;">
+                لماذا تخربش القطة الأثاث؟ وكيف توقفها؟
+              </h4>
+              <p class="article-excerpt">
+                الخربشة سلوك طبيعي وليس عناداً — تعرّف على السبب الحقيقي
+                وطرق توجيهه بشكل صحي للقطة.
+              </p>
+              <div class="article-full" id="full-3">
+                <strong>فهم سلوك الخربشة</strong><br>
+                القطط تخربش لشحذ مخالبها، وتحديد رائحتها كعلامة على المنطقة،
+                وتمديد عضلاتها. الحل ليس المنع بل التوجيه: وفّر عمود خربشة
+                مناسب الارتفاع وضعه قريباً من مكان نومها أو لعبها المفضل.
+              </div>
+              <div class="mt-auto pt-3 d-flex align-items-center justify-content-between">
+                <div class="meta-info"><i class="bi bi-clock"></i> 7 دقائق قراءة</div>
+                <button class="read-more-btn" onclick="toggleRead('full-3', this)">
+                  قراءة المزيد <i class="bi bi-chevron-down ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Post 4: Food -->
+        <div class="col-md-6 col-lg-4 blog-post-item" data-cat="food">
+          <article class="blog-card h-100">
+            <div class="blog-thumb" style="background:linear-gradient(135deg,#d97706,#f59e0b);">
+              <div class="overlay"></div><span>🐟</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cat-badge cat-food">التغذية</span>
+                <span class="meta-info"><i class="bi bi-calendar3"></i>2 فبراير 2025</span>
+              </div>
+              <h4 style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;">
+                أطعمة ممنوعة على القطط: قائمة ضرورية
+              </h4>
+              <p class="article-excerpt">
+                الشوكولاتة، البصل، والثوم ليست خياراً جيداً أبداً — تعرّف على
+                الأطعمة الخطيرة على صحة قطتك.
+              </p>
+              <div class="article-full" id="full-4">
+                <strong>أطعمة يجب تجنبها تماماً</strong><br>
+                الشوكولاتة تحتوي على مادة سامة للقطط، البصل والثوم يدمران
+                خلايا الدم الحمراء، الحليب يسبب اضطرابات هضمية لأغلب القطط
+                البالغة لأنها لا تهضم اللاكتوز جيداً، والعنب قد يسبب فشلاً كلوياً.
+              </div>
+              <div class="mt-auto pt-3 d-flex align-items-center justify-content-between">
+                <div class="meta-info"><i class="bi bi-clock"></i> 5 دقائق قراءة</div>
+                <button class="read-more-btn" onclick="toggleRead('full-4', this)">
+                  قراءة المزيد <i class="bi bi-chevron-down ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Post 5: Fun -->
+        <div class="col-md-6 col-lg-4 blog-post-item" data-cat="fun">
+          <article class="blog-card h-100">
+            <div class="blog-thumb" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">
+              <div class="overlay"></div><span>✨</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cat-badge cat-fun">معلومات طريفة</span>
+                <span class="meta-info"><i class="bi bi-calendar3"></i>10 فبراير 2025</span>
+              </div>
+              <h4 style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;">
+                7 حقائق غريبة لا تعرفها عن القطط
+              </h4>
+              <p class="article-excerpt">
+                من القفز حتى 6 أضعاف طولها إلى التواصل بأكثر من 100 صوت مختلف —
+                عالم القطط أغرب مما تتخيل.
+              </p>
+              <div class="article-full" id="full-5">
+                <strong>حقائق طريفة</strong><br>
+                1) القطط لا "تموء" لبعضها، الصوت موجّه للبشر فقط. 2) بصمة أنف
+                كل قطة فريدة كبصمة الإصبع البشرية. 3) تقضي القطط ربع وقت يقظتها
+                في تنظيف نفسها. 4) شعور الشوارب تساعدها على تحديد المسافات
+                والأبعاد. 5) القطط لا تتذوق الحلويات لأنها تفتقد مستقبلات
+                السكر. 6) يمكن للقطة الجري بسرعة تصل إلى 48 كم/سا. 7) متوسط
+                عمر القطط المنزلية يتراوح بين 12 و18 سنة.
+              </div>
+              <div class="mt-auto pt-3 d-flex align-items-center justify-content-between">
+                <div class="meta-info"><i class="bi bi-clock"></i> 6 دقائق قراءة</div>
+                <button class="read-more-btn" onclick="toggleRead('full-5', this)">
+                  قراءة المزيد <i class="bi bi-chevron-down ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Post 6: Behavior -->
+        <div class="col-md-6 col-lg-4 blog-post-item" data-cat="behavior">
+          <article class="blog-card h-100">
+            <div class="blog-thumb" style="background:linear-gradient(135deg,#0891b2,#06b6d4);">
+              <div class="overlay"></div><span>😻</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="cat-badge cat-behavior">السلوك</span>
+                <span class="meta-info"><i class="bi bi-calendar3"></i>15 فبراير 2025</span>
+              </div>
+              <h4 style="font-family:var(--font-main);font-weight:800;font-size:1.05rem;">
+                ماذا تعني حركات ذيل القطة؟
+              </h4>
+              <p class="article-excerpt">
+                الذيل المرفوع، المتأرجح، أو المنتفخ — كل حركة لها معنى محدد
+                تستطيع فهمه بسهولة.
+              </p>
+              <div class="article-full" id="full-6">
+                <strong>قراءة لغة الذيل</strong><br>
+                ذيل مرفوع بشكل مستقيم يعني الثقة والترحيب، الذيل المتأرجح
+                ببطء يدل على التركيز أو الانزعاج الخفيف، الذيل المنتفخ بالكامل
+                علامة على الخوف أو التهديد، أما الذيل الملتف حول جسد القطة
+                فهو غالباً علامة على الاسترخاء والأمان.
+              </div>
+              <div class="mt-auto pt-3 d-flex align-items-center justify-content-between">
+                <div class="meta-info"><i class="bi bi-clock"></i> 4 دقائق قراءة</div>
+                <button class="read-more-btn" onclick="toggleRead('full-6', this)">
+                  قراءة المزيد <i class="bi bi-chevron-down ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- No Results -->
+      <div id="noResults" class="text-center py-5" style="display:none;">
+        <div style="font-size:4rem;">🔍</div>
+        <h4 style="font-family:var(--font-main);font-weight:800;color:#78716c;">لا توجد مقالات في هذا التصنيف</h4>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container text-center">
+      <span class="footer-logo"><i class="bi bi-emoji-heart-eyes me-2"></i>مدونة القطط</span>
+      <hr style="border-color:#44403c;margin:16px 0;">
+      <p class="mb-0" style="font-size:0.8rem;color:#78716c;">© 2025 — جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ============================================
+    // Dark / Light Mode Toggle
+    // ============================================
+    function initTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('catsBlogTheme') || 'light'; } catch (e) {}
+      if (saved === 'dark') {
+        document.body.classList.add('dark-mode');
+        updateToggleBtn(true);
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      try { localStorage.setItem('catsBlogTheme', isDark ? 'dark' : 'light'); } catch (e) {}
+      updateToggleBtn(isDark);
+    }
+
+    function updateToggleBtn(isDark) {
+      const btn = document.getElementById('themeToggle');
+      if (btn) btn.textContent = isDark ? '☀️ فاتح' : '🌙 داكن';
+    }
+
+    // ============================================
+    // Toast Notification
+    // ============================================
+    function showToast(message, type = 'success') {
+      let toast = document.getElementById('globalToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'globalToast';
+        toast.className = 'toast-custom';
+        document.body.appendChild(toast);
+      }
+      const colors = { success: '#10b981', error: '#ef4444', info: '#06b6d4', warning: '#f59e0b' };
+      toast.style.borderRightColor = colors[type] || colors.success;
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ============================================
+    // Blog Interactions
+    // ============================================
+    function filterPosts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const posts = document.querySelectorAll('.blog-post-item');
+      let visible = 0;
+
+      posts.forEach(post => {
+        const match = category === 'all' || post.dataset.cat === category;
+        post.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+
+      document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+      document.getElementById('countLabel').textContent = visible + ' مقالات';
+      showToast('🐾 تم التصفية: ' + visible + ' مقال', 'info');
+    }
+
+    function toggleRead(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.style.display === 'block';
+      el.style.display = isOpen ? 'none' : 'block';
+      btn.innerHTML = isOpen
+        ? 'قراءة المزيد <i class="bi bi-chevron-down ms-1"></i>'
+        : 'إخفاء <i class="bi bi-chevron-up ms-1"></i>';
+    }
+
+    initTheme();
+  </script>
+</body>
+</html>
